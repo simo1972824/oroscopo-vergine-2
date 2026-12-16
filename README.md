@@ -32,3 +32,17 @@ e invia subito la mail di oggi.
 ## Disattivazione
 
 Rimuovi le righe `schedule:` dal workflow oppure metti in pausa il workflow dalla pagina Actions.
+
+## Eurojackpot skill (scripts/eurojackpot_skill.py)
+
+Script automatico che calcola la schedina per la prossima estrazione Eurojackpot
+(martedì/venerdì 19:30, chiusura 19:00) combinando ritardatari attuali, record storici
+dal 2012, sistemi/previsioni online, anti-affollamento (>31), parità 3 dispari + 2 pari
+e radice numerologica della data.
+
+- Uso manuale: `python3 scripts/eurojackpot_skill.py` (aggiungi `--fetch` per aggiornare
+  i ritardatari da eurojackpot24.com, `--verify ...` per controllare una schedina)
+- Automatico: il workflow `.github/workflows/eurojackpot-skill.yml` gira mar/ven alle
+  18:00 ora italiana e aggiorna `SCHEDINA.md` su questo branch.
+
+> Promemoria: ogni estrazione è indipendente, il 5+2 resta 1 su 139.838.160. Gioca solo 2 €.
